@@ -3,7 +3,7 @@ import { assetPath } from '../utils/assetPath';
 export const projectsData = [
   {
     id: "attendance-tracker",
-    name: "College Attendance Tracker",
+    name: "AttendWise — College Attendance Tracker",
     published: true,
     featured: true,
     screenshots: [
@@ -13,30 +13,30 @@ export const projectsData = [
       { title: "Sticky Notes Module", url: assetPath("/assets/images/attendance-notes.jpg") }
     ],
     category: "app",
-    projectType: "Deployed personal app",
-    version: "2.1.1",
-    description: "A full-stack progressive web app for college students to track and manage their subject-wise attendance. Features real-time sync with Firebase, safe-bunk calculator, analytics dashboard, and offline-first PWA capabilities deployed on Vercel.",
+    projectType: "Published Android app",
+    version: "3.0.0",
+    description: "An offline-first Android app built with Flutter for college students to track Subject-wise and Day-wise attendance. Includes a smart 75% safe-bunk calculator, holiday tracking, PDF reports, and optional Firebase cloud sync.",
     highlights: [
-      "Real-time cloud sync with Firebase Auth & Firestore",
-      "Smart 75% attendance predictor & safe-bunk calculator",
-      "Offline-first Service Worker for instant campus access",
-      "Dark & Daylight glassmorphic UI with custom mesh theme"
+      "Dual tracking modes: Subject-wise timetable & Day-wise attendance",
+      "Smart 75% target predictor & safe-bunk calculator",
+      "Offline-first local storage with optional Firebase cloud sync",
+      "Personal & global holiday tracking with PDF attendance reports"
     ],
-    techStack: ["React", "Firebase", "Vite", "PWA", "Vercel"],
-    githubUrl: "https://github.com/suklalgorai-creator/college-attendance-tracker",
-    downloadUrl: null,
-    apkSize: null,
+    techStack: ["Flutter", "Dart", "Firebase", "Hive", "Android"],
+    githubUrl: "https://github.com/suklalgorai-creator/attendwise-releases",
+    downloadUrl: "https://github.com/suklalgorai-creator/attendwise-releases/releases/latest/download/AttendWise-v3.0.0.apk",
+    apkSize: "69.5 MB",
     changelog: [
-      { version: "2.1.1", date: "Oct 2026", changes: ["Bug fixes and smoother mobile transitions", "Added Vercel analytics integration"] },
-      { version: "2.0.0", date: "Sep 2026", changes: ["Complete UI redesign with glassmorphic mesh look", "Added Firebase real-time sync", "PWA offline support with service worker"] },
+      { version: "3.0.0", date: "Dec 2026", changes: ["Native Flutter Android release with offline-first storage", "Day-wise & Subject-wise tracking modes", "Holiday tracking, PDF reports, and CI release pipeline"] },
+      { version: "2.1.1", date: "Oct 2026", changes: ["Legacy web optimizations and notification fixes"] },
       { version: "1.0.0", date: "Aug 2026", changes: ["Initial release with subject-wise attendance tracking"] }
     ]
   },
   {
     id: "reelcount",
     name: "ReelCount",
-    published: false,
-    featured: false,
+    published: true,
+    featured: true,
     screenshots: [
       { title: "ReelCount Habit Tracker & Usage Trends", url: assetPath("/assets/images/project-reelcount.jpg") }
     ],
@@ -51,7 +51,7 @@ export const projectsData = [
       "Privacy-first local storage—data never leaves your phone"
     ],
     techStack: ["Kotlin", "Android SDK", "Local DB", "Gradle"],
-    githubUrl: "https://github.com/suklalgorai-creator/reelcount",
+    githubUrl: null,
     downloadUrl: null,
     apkSize: null,
     changelog: [
@@ -61,8 +61,8 @@ export const projectsData = [
   {
     id: "scientific-calculator",
     name: "Scientific Calculator",
-    published: false,
-    featured: false,
+    published: true,
+    featured: true,
     screenshots: [
       { title: "Scientific Calculator UI & Calculation History", url: assetPath("/assets/images/project-studyflow.jpg") }
     ],
@@ -77,7 +77,7 @@ export const projectsData = [
       "Structured PRD architecture & clean state separation"
     ],
     techStack: ["Flutter", "Dart", "Material 3"],
-    githubUrl: "https://github.com/suklalgorai-creator/scientific-calculator",
+    githubUrl: null,
     downloadUrl: null,
     apkSize: null,
     changelog: [
@@ -109,7 +109,7 @@ export const projectsData = [
   {
     id: "sahyog-jharkhand",
     name: "Sahyog Jharkhand NGO",
-    published: false,
+    published: true,
     featured: false,
     screenshots: [
       { title: "Sahyog Jharkhand NGO Community Platform", url: assetPath("/assets/images/project-sahyog-jharkhand.jpg") }
@@ -130,7 +130,7 @@ export const projectsData = [
   {
     id: "resort-website",
     name: "Aranyak Resort & Nature Retreat",
-    published: false,
+    published: true,
     featured: false,
     screenshots: [
       { title: "Aranyak Resort — Hero & Booking", url: assetPath("/assets/images/project-resort.jpg") },
@@ -154,7 +154,7 @@ export const projectsData = [
   {
     id: "wedding-photography",
     name: "Wedding & Photography Studio",
-    published: false,
+    published: true,
     featured: false,
     screenshots: [
       { title: "Wedding Photography Showcase", url: assetPath("/assets/images/project-wedding.jpg") }
@@ -196,7 +196,7 @@ export const projectsData = [
   {
     id: "parlour-saloon",
     name: "Parlour & Salon Studio",
-    published: false,
+    published: true,
     featured: false,
     screenshots: [
       { title: "Parlour & Salon Studio Digital Service Menu", url: assetPath("/assets/images/project-parlour-saloon.jpg") }

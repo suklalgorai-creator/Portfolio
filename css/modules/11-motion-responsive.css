@@ -97,13 +97,19 @@ html.motion-reduced .split-heading-word {
 /* ============================================================
    RESPONSIVE REFINEMENTS (DESKTOP -> TABLET -> 320px MOBILE)
    ============================================================ */
-@media (max-width: 1120px) {
-  .nav-menu {
-    gap: 0.9rem;
-  }
+@media (max-width: 1280px) {
   .cmd-kbd,
   .github-label {
     display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .logo-subtext {
+    display: none;
+  }
+  .nav-menu {
+    gap: 0.15rem;
   }
   .projects-grid,
   .experience-grid,
@@ -116,32 +122,58 @@ html.motion-reduced .split-heading-word {
 @media (max-width: 960px) {
   .hamburger {
     display: flex;
+    position: relative;
+    z-index: 1002;
   }
 
   .nav-menu {
     position: fixed;
-    inset: 0;
+    top: 5.1rem;
+    left: 1rem;
+    right: 1rem;
+    bottom: auto;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.35rem;
-    background: var(--bg-primary);
-    z-index: 999;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 1rem;
+    background: rgba(250, 251, 255, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(220, 226, 245, 0.95);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 24px 48px -12px rgba(23, 23, 37, 0.24);
+    z-index: 1001;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     overscroll-behavior: contain;
+  }
+
+  [data-theme="dark"] .nav-menu {
+    background: rgba(14, 16, 28, 0.97);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
   }
 
   .nav-menu.active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transform: translateY(0);
   }
 
   .nav-menu .nav-link {
-    font-size: 1.35rem;
+    font-size: 1.05rem;
+    padding: 0.72rem 1rem;
+  }
+
+  .cmd-terminal-btn,
+  .nav-github-btn,
+  .nav-cta-pill {
+    display: none;
   }
 
   .hero-grid,

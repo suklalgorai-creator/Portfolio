@@ -12,7 +12,7 @@ const samplePublishedProjects = projectsData.map((p, idx) => ({
 
 describe('ProjectsSection', () => {
   it('renders the premium empty state when all projects are in draft / unpublished', () => {
-    render(<ProjectsSection onSelectProject={vi.fn()} />);
+    render(<ProjectsSection onSelectProject={vi.fn()} projects={[]} />);
 
     expect(screen.getByRole('heading', { name: 'Something New Is Taking Shape.' })).toBeInTheDocument();
     expect(
@@ -22,7 +22,7 @@ describe('ProjectsSection', () => {
   });
 
   it('renders the coming soon teaser on the home page when no featured projects are published', () => {
-    render(<ProjectsSection onSelectProject={vi.fn()} featuredOnly={true} />);
+    render(<ProjectsSection onSelectProject={vi.fn()} featuredOnly={true} projects={[]} />);
 
     expect(screen.getByRole('heading', { name: 'Something New Is Taking Shape.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore Project Archive/i })).toHaveAttribute('href', '/projects');
@@ -37,7 +37,7 @@ describe('ProjectsSection', () => {
     await user.click(screen.getByRole('tab', { name: /Web Concepts/ }));
 
     expect(screen.getByText('Web Concepts')).toBeInTheDocument();
-    expect(screen.queryByText('College Attendance Tracker')).not.toBeInTheDocument();
+    expect(screen.queryByText('AttendWise — College Attendance Tracker')).not.toBeInTheDocument();
   });
 
   it('opens a project from the keyboard-accessible inspect control when projects are published', async () => {
@@ -45,10 +45,10 @@ describe('ProjectsSection', () => {
     const onSelectProject = vi.fn();
     render(<ProjectsSection onSelectProject={onSelectProject} projects={samplePublishedProjects} />);
 
-    const card = screen.getByRole('button', { name: /Inspect College Attendance Tracker/ });
+    const card = screen.getByRole('button', { name: /Inspect AttendWise — College Attendance Tracker/ });
     card.focus();
     await user.keyboard('{Enter}');
 
-    expect(onSelectProject).toHaveBeenCalledWith(expect.objectContaining({ name: 'College Attendance Tracker' }));
+    expect(onSelectProject).toHaveBeenCalledWith(expect.objectContaining({ name: 'AttendWise — College Attendance Tracker' }));
   });
 });

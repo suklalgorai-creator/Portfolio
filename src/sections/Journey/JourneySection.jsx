@@ -90,12 +90,6 @@ export function JourneySection({ compact = false, initialCategory = 'All', exter
                 Key milestones, projects, events and learning experiences that shaped my journey so far.
               </p>
             </div>
-            <div className="journey-actions-group">
-              <a href="/admin" className="btn-manage-cms glass-pill">
-                <span>Manage CMS</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
 
           {/* Horizontal Track with 4 Interactive Year Nodes */}

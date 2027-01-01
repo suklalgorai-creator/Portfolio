@@ -21,7 +21,7 @@ export const storiesData = [
     id: 3,
     badge: "Featured Projects",
     title: "Featured Apps & Utilities",
-    desc: "Created College Attendance Tracker (v2.1.1), ReelCount, and Scientific Calculator—small products aimed at real student problems.",
+    desc: "Built AttendWise (v3.0.0 Android APK), ReelCount, and Scientific Calculator—practical tools aimed at real student problems.",
     time: "Just now",
     bg: assetPath("/assets/images/project-attendance-tracker.jpg")
   }
