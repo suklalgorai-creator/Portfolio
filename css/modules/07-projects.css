@@ -697,11 +697,14 @@
   align-items: center;
 }
 
-.project-badge-row {
+.project-hero-info .project-badge-row {
+  position: static;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .project-featured-pill {

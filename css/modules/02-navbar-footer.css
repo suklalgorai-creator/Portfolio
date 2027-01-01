@@ -394,7 +394,7 @@
     align-items: stretch;
     gap: 0.35rem;
     padding: 1rem;
-    background: rgba(250, 251, 255, 0.97);
+    background: rgba(250, 251, 255, 0.99);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-radius: var(--radius-xl);

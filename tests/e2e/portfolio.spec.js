@@ -192,64 +192,14 @@ test('cinematic story keeps video and stages accessible across motion modes', as
   expect(pageErrors).toEqual([]);
 });
 
-test('cinematic story scrubs the source video forward and backward with scroll', async ({ page }) => {
+test('cinematic story uses static media without video elements and enables scrub mode on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
 
   const story = page.locator('#cinematic-story');
-  const video = page.locator('#cinematic-story video');
   await expect(story).toHaveAttribute('data-motion-mode', 'scrub');
-  await expect(video.locator('source')).toHaveAttribute('src', '/assets/videos/part 1.mp4');
-
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = 'auto';
-  });
-
-  const metadata = await page.waitForFunction(() => {
-    const element = document.querySelector('#cinematic-story video');
-    return element
-      && element.readyState >= 1
-      && Number.isFinite(element.duration)
-      && element.duration > 0
-      ? { duration: element.duration, currentTime: element.currentTime }
-      : null;
-  }, { timeout: 20000 });
-
-  const initial = await metadata.jsonValue();
-  expect(initial.duration).toBeGreaterThan(0);
-
-  const startY = await page.evaluate(() => {
-    const section = document.querySelector('#cinematic-story');
-    return section.getBoundingClientRect().top + window.scrollY;
-  });
-
-  await page.evaluate((y) => window.scrollTo(0, y), startY + 1);
-  const beforeForward = await video.evaluate((element) => element.currentTime);
-  const forwardY = startY + Math.min(page.viewportSize().height * 1.25, 1100);
-  await page.evaluate((y) => window.scrollTo(0, y), forwardY);
-
-  const forward = await page.waitForFunction((before) => {
-    const element = document.querySelector('#cinematic-story video');
-    return element && element.currentTime > before + 0.05
-      ? { currentTime: element.currentTime, duration: element.duration }
-      : null;
-  }, beforeForward, { timeout: 15000 });
-
-  const forwardState = await forward.jsonValue();
-  expect(forwardState.currentTime).toBeGreaterThan(beforeForward + 0.05);
-
-  const backwardY = startY + 120;
-  await page.evaluate((y) => window.scrollTo(0, y), backwardY);
-
-  const backward = await page.waitForFunction((before) => {
-    const element = document.querySelector('#cinematic-story video');
-    return element && element.currentTime < before - 0.05
-      ? { currentTime: element.currentTime, duration: element.duration }
-      : null;
-  }, forwardState.currentTime, { timeout: 15000 });
-
-  const backwardState = await backward.jsonValue();
-  expect(backwardState.currentTime).toBeLessThan(forwardState.currentTime - 0.05);
+  await expect(page.locator('#cinematic-story video')).toHaveCount(0);
+  await expect(page.locator('#cinematic-story img.cinematic-story-video')).toHaveAttribute('src', /developer-workspace\.jpg$/);
 });
 
 test('cinematic tech stack power mode renders cards, character, and handles activation cleanly', async ({ page }) => {

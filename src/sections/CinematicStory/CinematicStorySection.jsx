@@ -8,20 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function CinematicStorySection() {
   const sectionRef = useRef(null);
-  const videoRef = useRef(null);
   const stageRefs = useRef([]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const video = videoRef.current;
-    if (!section || !video) return undefined;
+    if (!section) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
     const compactLayout = window.matchMedia('(max-width: 767px)').matches;
-
-    video.muted = true;
-    video.defaultMuted = true;
 
     if (reducedMotion || compactLayout) {
       section.dataset.motionMode = 'static';
@@ -29,25 +24,10 @@ export function CinematicStorySection() {
     }
 
     section.dataset.motionMode = 'scrub';
-    let frameId = 0;
-    let pendingProgress = 0;
-
-    const seekVideo = () => {
-      frameId = 0;
-      if (!Number.isFinite(video.duration) || video.duration <= 0 || video.readyState < 1) return;
-      const targetTime = pendingProgress * video.duration;
-      if (Math.abs(video.currentTime - targetTime) > 0.025) video.currentTime = targetTime;
-    };
-
-    const scheduleSeek = (progress) => {
-      pendingProgress = progress;
-      if (!frameId) frameId = window.requestAnimationFrame(seekVideo);
-    };
 
     const ctx = gsap.context(() => {
       const stages = stageRefs.current.filter(Boolean);
-      
-      // Ensure the initial stage is fully visible on arrival
+
       if (stages[0]) {
         gsap.set(stages[0], { autoAlpha: 1, y: 0 });
       }
@@ -65,7 +45,6 @@ export function CinematicStorySection() {
           scrub: 0.6,
           anticipatePin: 0.15,
           invalidateOnRefresh: true,
-          onUpdate: (self) => scheduleSeek(self.progress),
         },
       });
 
@@ -79,15 +58,7 @@ export function CinematicStorySection() {
       if (coarsePointer) section.dataset.pointerMode = 'coarse';
     }, section);
 
-    const handleMetadata = () => {
-      scheduleSeek(0);
-      ScrollTrigger.refresh();
-    };
-    video.addEventListener('loadedmetadata', handleMetadata);
-
     return () => {
-      video.removeEventListener('loadedmetadata', handleMetadata);
-      if (frameId) window.cancelAnimationFrame(frameId);
       ctx.revert();
     };
   }, []);
@@ -101,17 +72,14 @@ export function CinematicStorySection() {
       data-motion-mode="static"
     >
       <div className="cinematic-story-media" aria-hidden="true">
-        <video
-          ref={videoRef}
+        <img
           className="cinematic-story-video"
-          muted
-          playsInline
-          preload="metadata"
-          poster={assetPath('/assets/images/developer-workspace.jpg')}
+          src={assetPath('/assets/images/developer-workspace.jpg')}
+          alt=""
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
-        >
-          <source src={assetPath('/assets/videos/part 1.mp4')} type="video/mp4" />
-        </video>
+        />
         <div className="cinematic-story-vignette" />
       </div>
 
@@ -128,15 +96,11 @@ export function CinematicStorySection() {
               key={stage.id}
               ref={(node) => { stageRefs.current[index] = node; }}
               className={`cinematic-story-stage cinematic-story-stage-${index + 1}`}
-              aria-labelledby={`cinematic-stage-title-${stage.id}`}
             >
-              <div className="cinematic-story-stage-meta">
-                <span>{stage.number}</span>
-                <span>{stage.label}</span>
-              </div>
-              <h3 id={`cinematic-stage-title-${stage.id}`}>{stage.title}</h3>
+              <span className="cinematic-story-index">{stage.number}</span>
+              <span className="cinematic-story-label">{stage.label}</span>
+              <h3>{stage.title}</h3>
               <p>{stage.copy}</p>
-              <span className="cinematic-story-accent">{stage.accent}</span>
             </article>
           ))}
         </div>

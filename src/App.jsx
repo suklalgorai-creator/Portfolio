@@ -7,7 +7,6 @@ import { pageMeta, notFoundMeta } from './config/pageMeta';
 import { siteConfig } from './config/siteConfig';
 import { projectsData } from './data/projectsData';
 
-import { VideoBackground } from './components/layout/VideoBackground';
 import { ConstellationCanvas } from './components/layout/ConstellationCanvas';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -137,9 +136,6 @@ export function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-
-      {/* Ambient video is a Home experience; detail pages stay lighter. */}
-      {pathname === '/' && <VideoBackground />}
 
       {/* Subtle Editorial Geometric Canvas & Spotlight */}
       <ConstellationCanvas isLight={isLight} />

@@ -137,7 +137,7 @@ html.motion-reduced .split-heading-word {
     align-items: stretch;
     gap: 0.35rem;
     padding: 1rem;
-    background: rgba(250, 251, 255, 0.97);
+    background: rgba(250, 251, 255, 0.99);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid rgba(220, 226, 245, 0.95);
@@ -153,7 +153,7 @@ html.motion-reduced .split-heading-word {
   }
 
   [data-theme="dark"] .nav-menu {
-    background: rgba(14, 16, 28, 0.97);
+    background: rgba(14, 16, 28, 0.99);
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
   }
