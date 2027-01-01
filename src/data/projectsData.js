@@ -7,10 +7,9 @@ export const projectsData = [
     published: true,
     featured: true,
     screenshots: [
-      { title: "Attendance Dashboard & Streak", url: assetPath("/assets/images/project-attendance-tracker.jpg") },
-      { title: "Daily Attendance Register & Actions", url: assetPath("/assets/images/attendance-register.jpg") },
-      { title: "User Profile & Settings (Suklal Gorai)", url: assetPath("/assets/images/attendance-profile.jpg") },
-      { title: "Sticky Notes Module", url: assetPath("/assets/images/attendance-notes.jpg") }
+      { title: "Mobile App Overview (Dark & Light)", url: assetPath("/assets/images/project-attendance-tracker.jpg") },
+      { title: "Session Register & Light Theme", url: assetPath("/assets/images/attendance-register.jpg") },
+      { title: "DailyFlow Diary & Tasks", url: assetPath("/assets/images/attendance-dailyflow.jpg") }
     ],
     category: "app",
     projectType: "Published Android app",
