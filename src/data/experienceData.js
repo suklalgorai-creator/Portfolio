@@ -8,7 +8,7 @@ export const experienceData = [
     summary:
       'Designing and shipping cross-platform mobile utilities and offline-first web applications tailored around real student and everyday workflows.',
     highlights: [
-      'Built College Attendance Tracker v2.1.1 with Firebase Auth, Firestore sync, and Service Worker caching.',
+      'Shipped AttendWise v3.0.0 (Flutter Android APK) with offline-first Hive storage, Firebase sync, and automated CI releases.',
       'Engineered ReelCount (Kotlin Android) with privacy-first local storage and 7-day habit trends.',
       'Crafted a 60fps Scientific Calculator in Flutter & Dart with persistent tape history.'
     ],

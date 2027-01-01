@@ -8,7 +8,7 @@ const stages = [
     number: '01',
     period: '2024 — 2025',
     tag: 'The Foundation',
-    title: 'The Crucible: First-Principles & Focus',
+    title: 'Focus & Problem-Solving',
     headline: 'Forging deep focus, cognitive stamina, and resilience under pressure.',
     narrative: (
       <>
@@ -37,18 +37,18 @@ const stages = [
     narrative: (
       <>
         Enrolling in B.Tech Computer Science &amp; Engineering at <strong>Netaji Subhas University, Jamshedpur</strong> was a deliberate pivot to creation. The moment I wrote my first algorithms in C and ran my first mobile application directly on my personal smartphone, everything clicked: software was a way to turn curiosity into useful tools.
-        I taught myself modern <strong>Flutter &amp; Kotlin</strong> through hands-on projects and began shaping <strong>Curious Minds Studio</strong> as a proposed space for creative-tech experiments.
+        I taught myself modern <strong>Flutter &amp; Kotlin</strong> through hands-on projects and started building <strong>Curious Minds Studio</strong> for independent mobile and web products.
       </>
     ),
     takeaways: [
       { label: 'Immediate Execution', value: 'Native APK', desc: 'First working mobile utility running on personal device' },
       { label: 'Core Fundamentals', value: 'C & DSA', desc: 'Rigorous memory management and algorithms' },
-      { label: 'Studio Direction', value: 'Curious Minds', desc: 'Proposed home for creative-tech experiments' }
+      { label: 'Product Brand', value: 'Curious Minds', desc: 'Home for independent mobile & web apps' }
     ],
     milestones: [
       'Transitioned into B.Tech CSE @ Netaji Subhas University, Jamshedpur',
       'Learned C, Dart & Kotlin through hands-on project creation',
-      'Shaped Curious Minds Studio as a proposed creative-tech identity'
+      'Started shaping Curious Minds Studio for independent mobile & web products'
     ]
   },
   {
@@ -60,7 +60,7 @@ const stages = [
     headline: 'High-velocity execution: focused apps and modern web solutions.',
     narrative: (
       <>
-        Today, my engineering is defined by practical execution and useful details. I architect and build tools that solve concrete user friction: focusing on offline-first progressive web applications, cross-platform mobile utilities, and creative interfaces explored through Curious Minds Studio.
+        Today, I focus on practical execution and clean details — building offline-first Android apps, cross-platform Flutter utilities, and responsive websites for real clients.
       </>
     ),
     takeaways: [
@@ -224,7 +224,7 @@ export function AboutSection({ onToast } = {}) {
 
             {/* Verified Milestones List */}
             <div className="origin-milestones-box">
-              <h4 className="milestones-title">Key Crucible Milestones</h4>
+              <h4 className="milestones-title">Key Milestones</h4>
               <ul className="milestones-list">
                 {activeStage.milestones.map((m, mIdx) => (
                   <li key={mIdx}>
@@ -277,7 +277,7 @@ export function AboutSection({ onToast } = {}) {
                   </div>
                   <div className="term-row">
                     <span className="term-key">STUDIO_OPS:</span>
-                    <span className="term-val highlight-cyan">Curious Minds Studio (proposed identity)</span>
+                    <span className="term-val highlight-cyan">Curious Minds Studio</span>
                   </div>
                   <div className="term-row">
                     <span className="term-key">DEPLOYMENT:</span>

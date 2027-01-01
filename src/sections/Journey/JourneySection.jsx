@@ -4,7 +4,7 @@ import { useJourneyCms } from '../../hooks/useJourneyCms';
 
 const HORIZONTAL_MILESTONES = [
   {
-    year: '2023',
+    year: '2023–24',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -12,30 +12,30 @@ const HORIZONTAL_MILESTONES = [
         <polyline points="2 12 12 17 22 12" />
       </svg>
     ),
-    title: 'Explored Development',
-    desc: 'Started building real projects and exploring the web.'
+    title: 'Foundations & Discipline',
+    desc: 'Built focused problem-solving habits through sustained competitive preparation and self-study.'
   },
   {
-    year: '2024',
+    year: '2025',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
         <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
       </svg>
     ),
-    title: 'Built & Shipped',
-    desc: 'Worked on multiple projects and strengthened my stack.'
+    title: 'Client Web Shipping',
+    desc: 'Delivered responsive websites for Sahyog Jharkhand NGO, RR Studio, salons, and local businesses.'
   },
   {
-    year: '2025',
+    year: '2026',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="8" r="7" />
         <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
       </svg>
     ),
-    title: 'Competed & Learned',
-    desc: 'Participated in events, collaborated and expanded my skills.'
+    title: 'B.Tech CSE & Android Apps',
+    desc: 'Joined NSU Jamshedpur and shipped AttendWise v3.0.0 (Flutter APK) alongside Kotlin utilities.'
   },
   {
     year: 'Next',
@@ -45,8 +45,8 @@ const HORIZONTAL_MILESTONES = [
         <polyline points="12 6 12 12 16 14" />
       </svg>
     ),
-    title: "What's Next",
-    desc: 'Bigger projects, new technologies and more impact.'
+    title: 'Curious Minds Studio',
+    desc: 'Scaling an independent app hub — Focus Guard, StudyFlow, AttendWise v3.1, and Play Store launches.'
   }
 ];
 
@@ -78,42 +78,44 @@ export function JourneySection({ compact = false, initialCategory = 'All', exter
   return (
     <section id="journey" className="journey-section">
       <div className="container">
-        {/* Apple Liquid Glass Approved Horizontal Milestones Rail */}
-        <div className="journey-rail-stage glass-crystal">
-          <div className="journey-rail-top">
-            <div className="journey-rail-intro">
-              <span className="journey-eyebrow">JOURNEY</span>
-              <h2 className="journey-title">
-                A Track Record of <span className="holographic-text">Growth.</span>
-              </h2>
-              <p className="journey-subtitle">
-                Key milestones, projects, events and learning experiences that shaped my journey so far.
-              </p>
+        {/* Horizontal Milestones Rail — Home overview only to avoid duplicating on /journey */}
+        {compact && (
+          <div className="journey-rail-stage glass-crystal">
+            <div className="journey-rail-top">
+              <div className="journey-rail-intro">
+                <span className="journey-eyebrow">JOURNEY</span>
+                <h2 className="journey-title">
+                  A Track Record of <span className="holographic-text">Growth.</span>
+                </h2>
+                <p className="journey-subtitle">
+                  Key milestones, shipped products, client sites, and learning phases that shaped my work.
+                </p>
+              </div>
+            </div>
+
+            {/* Horizontal Track with 4 Interactive Year Nodes */}
+            <div className="horizontal-milestone-rail">
+              <div className="rail-connecting-line" aria-hidden="true" />
+
+              <div className="rail-milestones-grid">
+                {HORIZONTAL_MILESTONES.map((m) => (
+                  <div key={m.year} className="rail-milestone-node">
+                    <div className="node-year-badge">
+                      <span className="year-pill">{m.year}</span>
+                      <span className="year-dot" aria-hidden="true" />
+                    </div>
+
+                    <div className="node-card glass-frosted">
+                      <div className="node-icon-box">{m.icon}</div>
+                      <h3 className="node-title">{m.title}</h3>
+                      <p className="node-desc">{m.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-
-          {/* Horizontal Track with 4 Interactive Year Nodes */}
-          <div className="horizontal-milestone-rail">
-            <div className="rail-connecting-line" aria-hidden="true" />
-
-            <div className="rail-milestones-grid">
-              {HORIZONTAL_MILESTONES.map((m) => (
-                <div key={m.year} className="rail-milestone-node">
-                  <div className="node-year-badge">
-                    <span className="year-pill">{m.year}</span>
-                    <span className="year-dot" aria-hidden="true" />
-                  </div>
-
-                  <div className="node-card glass-frosted">
-                    <div className="node-icon-box">{m.icon}</div>
-                    <h3 className="node-title">{m.title}</h3>
-                    <p className="node-desc">{m.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        )}
 
         {/* Dynamic Category Filter Bar for Synced CMS Timeline or Compact Teaser CTA */}
         {compact ? (

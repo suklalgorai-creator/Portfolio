@@ -141,12 +141,13 @@ export function HeroSection({ onOpenStory, onInitiateProject }) {
               {/* Independent Transparent Developer Character Visual */}
               <div className="character-frame">
                 <img
-                  src={assetPath('/assets/images/hero-transparent.png')}
+                  src={assetPath('/assets/images/hero-transparent.webp')}
+                  fetchPriority="high"
                   alt="Suklal Gorai - Creative Developer & Technologist"
                   className="character-portrait"
                   decoding="async"
                   onError={(e) => {
-                    e.currentTarget.src = assetPath('/assets/images/hero-character.png');
+                    e.currentTarget.src = assetPath('/assets/images/hero-character.webp');
                   }}
                 />
                 <div className="character-lighting-blend" aria-hidden="true" />
@@ -263,7 +264,7 @@ export function HeroSection({ onOpenStory, onInitiateProject }) {
                       <div className="sim-header">
                         <div className="sim-title-group">
                           <span className="sim-head-title">College Attendance Tracker</span>
-                          <span className="sim-version-badge">v2.1.1 PWA</span>
+                          <span className="sim-version-badge">v3.0.0 Android</span>
                         </div>
                         <div className="sim-overall-badge">{overallPercentage}% Overall</div>
                       </div>

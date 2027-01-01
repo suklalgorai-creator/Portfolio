@@ -8,7 +8,7 @@ export function CodeCraftSection({ onStartInquiry }) {
             <span className="studio-eyebrow-tag">CURIOUS MINDS STUDIO &bull; CREATIVE-TECH SHOWCASE</span>
             <h3 className="studio-heading">Ideas that earn their way into the interface.</h3>
             <p className="studio-desc">
-              <strong>Curious Minds Studio</strong> is a proposed secondary identity for exploring useful web platforms, mobile product ideas, and regional digital concepts. The archive includes CodeCraft Digital as a studio showcase, while concepts remain clearly marked as concepts.
+              <strong>Curious Minds Studio</strong> is my independent product brand for offline-first Android apps, useful utilities, and responsive client websites. Client work and prototypes are clearly labeled in the archive.
             </p>
             <div className="studio-cta-row">
               <button

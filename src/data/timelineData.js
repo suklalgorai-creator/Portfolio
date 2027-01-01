@@ -3,7 +3,7 @@ export const timelineData = [
     date: "Oct 2026 — Present",
     tag: "Active Shipping",
     title: "Shipping Apps & Web Solutions",
-    desc: "Shipped College Attendance Tracker v2.1.1, ReelCount, and Scientific Calculator while exploring regional web concepts and mastering C & DSA fundamentals."
+    desc: "Shipped AttendWise v3.0.0 (Flutter Android), ReelCount, and Scientific Calculator alongside client web builds and C / DSA coursework."
   },
   {
     date: "Jul 2026",
