@@ -1,3 +1,5 @@
+import { assetPath } from '@/utils/assetPath';
+
 export function PowerCharacter({
   powerLevel = 1,
   phase = 'powered',
@@ -76,9 +78,9 @@ export function PowerCharacter({
       {/* 2. Character Silhouette with Architectural Studio Framing */}
       <div className="power-silhouette-wrapper">
         <picture>
-          <source srcSet="/assets/images/developer-power-silhouette.webp" type="image/webp" />
+          <source srcSet={assetPath('/assets/images/developer-power-silhouette.webp')} type="image/webp" />
           <img
-            src="/assets/images/developer-power-silhouette.png"
+            src={assetPath('/assets/images/developer-power-silhouette.png')}
             alt="Developer absorbing technology energy"
             className="power-silhouette-img"
             loading="eager"

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { siteConfig } from '../../config/siteConfig';
+import { assetPath } from '../../utils/assetPath';
 
 export function Navbar({
   onOpenStory,
@@ -71,7 +72,7 @@ export function Navbar({
             aria-label="View Suklal's story"
             onClick={onOpenStory}
           >
-            <img src="/assets/images/avatar.jpg" alt="Suklal Gorai" />
+            <img src={assetPath('/assets/images/avatar.jpg')} alt="Suklal Gorai" />
           </button>
           <a href="/" className="logo-brand-block" onClick={(event) => navigate(event, '/')}>
             <span className="logo-monogram-pill" aria-hidden="true">&lt;/&gt;</span>

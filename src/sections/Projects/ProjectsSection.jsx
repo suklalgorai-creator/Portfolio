@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { projectService } from '../../services/projectService';
 import { siteConfig } from '../../config/siteConfig';
 import { RevealHeading } from '../../components/common/RevealHeading';
+import { assetPath } from '../../utils/assetPath';
 
 export function ProjectsSection({ onSelectProject, featuredOnly = false, onNavigate, projects: propProjects }) {
   const [allProjects, setAllProjects] = useState(() => propProjects || projectService.getAllProjects());
@@ -206,7 +207,7 @@ export function ProjectsSection({ onSelectProject, featuredOnly = false, onNavig
                 aria-hidden="true"
               >
                 <img
-                  src={featuredList[(activeCarouselIdx - 1 + featuredList.length) % featuredList.length]?.screenshots?.[0]?.url || '/assets/images/project-attendance-tracker.jpg'}
+                  src={featuredList[(activeCarouselIdx - 1 + featuredList.length) % featuredList.length]?.screenshots?.[0]?.url || assetPath('/assets/images/project-attendance-tracker.jpg')}
                   alt=""
                   className="ghost-img"
                 />
@@ -219,7 +220,7 @@ export function ProjectsSection({ onSelectProject, featuredOnly = false, onNavig
               >
                 <div className="showcase-screen-wrap">
                   <img
-                    src={activeFeatured.screenshots?.[0]?.url || `/assets/images/project-${activeFeatured.id}.jpg`}
+                    src={activeFeatured.screenshots?.[0]?.url || assetPath(`/assets/images/project-${activeFeatured.id}.jpg`)}
                     alt={activeFeatured.name}
                     className="showcase-screen-img"
                   />
@@ -251,7 +252,7 @@ export function ProjectsSection({ onSelectProject, featuredOnly = false, onNavig
                 aria-hidden="true"
               >
                 <img
-                  src={featuredList[(activeCarouselIdx + 1) % featuredList.length]?.screenshots?.[0]?.url || '/assets/images/project-resort.jpg'}
+                  src={featuredList[(activeCarouselIdx + 1) % featuredList.length]?.screenshots?.[0]?.url || assetPath('/assets/images/project-resort.jpg')}
                   alt=""
                   className="ghost-img"
                 />
@@ -341,7 +342,7 @@ export function ProjectsSection({ onSelectProject, featuredOnly = false, onNavig
             const thumbImg =
               p.screenshots && p.screenshots.length > 0
                 ? p.screenshots[0].url
-                : `/assets/images/project-${p.id}.jpg`;
+                : assetPath(`/assets/images/project-${p.id}.jpg`);
 
             const categoryLabel =
               p.projectType ||

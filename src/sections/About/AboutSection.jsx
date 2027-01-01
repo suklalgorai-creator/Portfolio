@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { siteConfig } from '../../config/siteConfig';
+import { assetPath } from '../../utils/assetPath';
 
 const stages = [
   {
@@ -87,7 +88,7 @@ export function AboutSection({ onToast } = {}) {
           <div className="about-video-col">
             <div className="about-video-card">
               <img
-                src="/assets/images/developer-workspace.jpg"
+                src={assetPath('/assets/images/developer-workspace.jpg')}
                 alt="Suklal Gorai workspace & craft"
                 className="about-video-thumb"
               />
@@ -374,7 +375,7 @@ export function AboutTeaser({ onToast } = {}) {
           <div className="about-video-col">
             <div className="about-video-card">
               <img
-                src="/assets/images/developer-workspace.jpg"
+                src={assetPath('/assets/images/developer-workspace.jpg')}
                 alt="Suklal Gorai workspace & craft"
                 className="about-video-thumb"
               />

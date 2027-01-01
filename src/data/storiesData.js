@@ -1,3 +1,5 @@
+import { assetPath } from '../utils/assetPath';
+
 export const storiesData = [
   {
     id: 1,
@@ -5,7 +7,7 @@ export const storiesData = [
     title: "Building Real Tech in Jamshedpur",
     desc: "1st Year B.Tech CSE student at Netaji Subhas University. Specialized in Flutter, Android Kotlin, and full-stack web applications.",
     time: "2h ago",
-    bg: "/assets/images/avatar.jpg"
+    bg: assetPath("/assets/images/avatar.jpg")
   },
   {
     id: 2,
@@ -13,7 +15,7 @@ export const storiesData = [
     title: "Creative Technology, Kept Practical",
     desc: "A proposed secondary identity for exploring responsive interfaces, mobile ideas, and regional digital concepts.",
     time: "1h ago",
-    bg: "/assets/images/project-codecraft-digital.jpg"
+    bg: assetPath("/assets/images/project-codecraft-digital.jpg")
   },
   {
     id: 3,
@@ -21,6 +23,6 @@ export const storiesData = [
     title: "Featured Apps & Utilities",
     desc: "Created College Attendance Tracker (v2.1.1), ReelCount, and Scientific Calculator—small products aimed at real student problems.",
     time: "Just now",
-    bg: "/assets/images/project-attendance-tracker.jpg"
+    bg: assetPath("/assets/images/project-attendance-tracker.jpg")
   }
 ];

@@ -135,7 +135,7 @@
   justify-content: center;
   background-image: 
     radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 25%, transparent 60%),
-    url('/assets/images/holographic-sphere.jpg');
+    var(--holographic-sphere-url, url('/assets/images/holographic-sphere.jpg'));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

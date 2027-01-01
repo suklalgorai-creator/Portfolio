@@ -1,14 +1,16 @@
+import { assetPath } from '../utils/assetPath';
+
 export const projectsData = [
   {
     id: "attendance-tracker",
     name: "College Attendance Tracker",
-    published: false,
-    featured: false,
+    published: true,
+    featured: true,
     screenshots: [
-      { title: "Attendance Dashboard & Streak", url: "/assets/images/project-attendance-tracker.jpg" },
-      { title: "Daily Attendance Register & Actions", url: "/assets/images/attendance-register.jpg" },
-      { title: "User Profile & Settings (Suklal Gorai)", url: "/assets/images/attendance-profile.jpg" },
-      { title: "Sticky Notes Module", url: "/assets/images/attendance-notes.jpg" }
+      { title: "Attendance Dashboard & Streak", url: assetPath("/assets/images/project-attendance-tracker.jpg") },
+      { title: "Daily Attendance Register & Actions", url: assetPath("/assets/images/attendance-register.jpg") },
+      { title: "User Profile & Settings (Suklal Gorai)", url: assetPath("/assets/images/attendance-profile.jpg") },
+      { title: "Sticky Notes Module", url: assetPath("/assets/images/attendance-notes.jpg") }
     ],
     category: "app",
     projectType: "Deployed personal app",
@@ -36,7 +38,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "ReelCount Habit Tracker & Usage Trends", url: "/assets/images/project-reelcount.jpg" }
+      { title: "ReelCount Habit Tracker & Usage Trends", url: assetPath("/assets/images/project-reelcount.jpg") }
     ],
     category: "app",
     projectType: "Personal app",
@@ -62,7 +64,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Scientific Calculator UI & Calculation History", url: "/assets/images/project-studyflow.jpg" }
+      { title: "Scientific Calculator UI & Calculation History", url: assetPath("/assets/images/project-studyflow.jpg") }
     ],
     category: "app",
     projectType: "Personal app",
@@ -88,7 +90,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "CodeCraft Digital Studio Platform", url: "/assets/images/developer-workspace.jpg" }
+      { title: "CodeCraft Digital Studio Platform", url: assetPath("/assets/images/developer-workspace.jpg") }
     ],
     category: "client",
     projectType: "Studio showcase",
@@ -110,7 +112,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Sahyog Jharkhand NGO Community Platform", url: "/assets/images/project-sahyog-jharkhand.jpg" }
+      { title: "Sahyog Jharkhand NGO Community Platform", url: assetPath("/assets/images/project-sahyog-jharkhand.jpg") }
     ],
     category: "client",
     projectType: "Concept prototype",
@@ -131,10 +133,10 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Aranyak Resort — Hero & Booking", url: "/assets/images/project-resort.jpg" },
-      { title: "Deluxe Rooms & Luxury Suites Showcase", url: "/assets/images/resort-rooms.jpg" },
-      { title: "Resort Villas & Landscape Grounds", url: "/assets/images/resort-amenities.jpg" },
-      { title: "Explore Neighbourhood & Sightseeing", url: "/assets/images/resort-neighbourhood.jpg" }
+      { title: "Aranyak Resort — Hero & Booking", url: assetPath("/assets/images/project-resort.jpg") },
+      { title: "Deluxe Rooms & Luxury Suites Showcase", url: assetPath("/assets/images/resort-rooms.jpg") },
+      { title: "Resort Villas & Landscape Grounds", url: assetPath("/assets/images/resort-amenities.jpg") },
+      { title: "Explore Neighbourhood & Sightseeing", url: assetPath("/assets/images/resort-neighbourhood.jpg") }
     ],
     category: "client",
     projectType: "Concept prototype",
@@ -155,7 +157,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Wedding Photography Showcase", url: "/assets/images/project-wedding.jpg" }
+      { title: "Wedding Photography Showcase", url: assetPath("/assets/images/project-wedding.jpg") }
     ],
     category: "client",
     projectType: "Concept prototype",
@@ -176,7 +178,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Food Ordering & Digital Menu Prototype", url: "/assets/images/project-resort.jpg" }
+      { title: "Food Ordering & Digital Menu Prototype", url: assetPath("/assets/images/project-resort.jpg") }
     ],
     category: "client",
     projectType: "Concept prototype",
@@ -197,7 +199,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Parlour & Salon Studio Digital Service Menu", url: "/assets/images/project-parlour-saloon.jpg" }
+      { title: "Parlour & Salon Studio Digital Service Menu", url: assetPath("/assets/images/project-parlour-saloon.jpg") }
     ],
     category: "client",
     projectType: "Concept prototype",
@@ -218,7 +220,7 @@ export const projectsData = [
     published: false,
     featured: false,
     screenshots: [
-      { title: "Friend Teasing Interactive Prank Interface", url: "/assets/images/project-friend-teasing.jpg" }
+      { title: "Friend Teasing Interactive Prank Interface", url: assetPath("/assets/images/project-friend-teasing.jpg") }
     ],
     category: "fun",
     projectType: "Experiment",

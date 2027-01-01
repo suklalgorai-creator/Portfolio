@@ -18,10 +18,10 @@ import { StoryModal } from './components/modals/StoryModal';
 import { TerminalModal } from './components/modals/TerminalModal';
 import { ProjectModal } from './components/modals/ProjectModal';
 import { PortfolioPage } from './pages/PortfolioPages';
+import { stripBasePath, withBasePath } from './utils/assetPath';
 
 function normalizePath(pathname) {
-  const path = pathname.replace(/\/+$/, '');
-  return path || '/';
+  return stripBasePath(pathname);
 }
 
 export function App() {
@@ -79,7 +79,7 @@ export function App() {
       window.scrollTo(0, 0);
       return;
     }
-    window.history.pushState({}, '', nextPath);
+    window.history.pushState({}, '', withBasePath(nextPath));
     setPathname(nextPath);
     window.scrollTo(0, 0);
   }, [pathname]);

@@ -1,8 +1,9 @@
 import { useRef, useEffect } from 'react';
+import { assetPath } from '../../utils/assetPath';
 
 export function VideoBackground() {
   const videoRef = useRef(null);
-  const source = '/assets/videos/part 1.mp4';
+  const source = assetPath('/assets/videos/part 1.mp4');
 
   useEffect(() => {
     const video = videoRef.current;
@@ -77,7 +78,7 @@ export function VideoBackground() {
         playsInline
         webkit-playsinline="true"
         preload="none"
-        poster="/assets/images/developer-workspace.jpg"
+        poster={assetPath('/assets/images/developer-workspace.jpg')}
       >
       </video>
       <div className="cinematic-bg-scrim" />

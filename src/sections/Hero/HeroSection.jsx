@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useAttendanceSim } from '../../hooks/useAttendanceSim';
 import { siteConfig } from '../../config/siteConfig';
+import { assetPath } from '../../utils/assetPath';
 
 const HERO_STATS = [
   { icon: '</>', value: 'Active', label: 'CSE Scholar' },
@@ -140,12 +141,12 @@ export function HeroSection({ onOpenStory, onInitiateProject }) {
               {/* Independent Transparent Developer Character Visual */}
               <div className="character-frame">
                 <img
-                  src="/assets/images/hero-transparent.png"
+                  src={assetPath('/assets/images/hero-transparent.png')}
                   alt="Suklal Gorai - Creative Developer & Technologist"
                   className="character-portrait"
                   decoding="async"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/images/hero-character.png';
+                    e.currentTarget.src = assetPath('/assets/images/hero-character.png');
                   }}
                 />
                 <div className="character-lighting-blend" aria-hidden="true" />

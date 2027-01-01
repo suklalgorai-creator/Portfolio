@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cinematicStoryStages } from '../../data/cinematicStoryData';
+import { assetPath } from '../../utils/assetPath';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -106,10 +107,10 @@ export function CinematicStorySection() {
           muted
           playsInline
           preload="metadata"
-          poster="/assets/images/developer-workspace.jpg"
+          poster={assetPath('/assets/images/developer-workspace.jpg')}
           aria-hidden="true"
         >
-          <source src="/assets/videos/part 1.mp4" type="video/mp4" />
+          <source src={assetPath('/assets/videos/part 1.mp4')} type="video/mp4" />
         </video>
         <div className="cinematic-story-vignette" />
       </div>

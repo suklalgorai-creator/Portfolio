@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { projectService } from '../services/projectService';
 import { projectsData } from '../data/projectsData';
+import { assetPath } from '../utils/assetPath';
 
 export function ProjectDetailPage({ projectId, onToast, onNavigate, onInquire }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -38,7 +39,7 @@ export function ProjectDetailPage({ projectId, onToast, onNavigate, onInquire })
 
   const screenshots = project.screenshots && project.screenshots.length > 0
     ? project.screenshots
-    : [{ title: project.name, url: '/assets/images/project-attendance-tracker.jpg' }];
+    : [{ title: project.name, url: assetPath('/assets/images/project-attendance-tracker.jpg') }];
 
   const activeScreenshot = screenshots[activeImageIdx] || screenshots[0];
 
@@ -320,7 +321,7 @@ export function ProjectDetailPage({ projectId, onToast, onNavigate, onInquire })
                 <article key={rel.id} className="related-project-card glass-crystal">
                   <div className="related-card-img-wrap">
                     <img
-                      src={rel.screenshots?.[0]?.url || '/assets/images/project-attendance-tracker.jpg'}
+                      src={rel.screenshots?.[0]?.url || assetPath('/assets/images/project-attendance-tracker.jpg')}
                       alt={rel.name}
                       className="related-card-img"
                       loading="lazy"

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { assetPath } from '../../utils/assetPath';
 
 export function ProjectModal({ project, isOpen, onClose, onInquire }) {
   const [selectedScreenshot, setSelectedScreenshot] = useState(null);
@@ -38,7 +39,7 @@ export function ProjectModal({ project, isOpen, onClose, onInquire }) {
 
   const bannerImg = selectedScreenshot
     ? selectedScreenshot.url
-    : '/assets/images/modal-banner-default.jpg';
+    : assetPath('/assets/images/modal-banner-default.jpg');
 
   return (
     <div

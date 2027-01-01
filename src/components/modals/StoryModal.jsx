@@ -1,5 +1,6 @@
 
 import { useEffect, useRef } from 'react';
+import { assetPath } from '../../utils/assetPath';
 
 export function StoryModal({
   isOpen,
@@ -65,7 +66,7 @@ export function StoryModal({
         <div className="story-header">
           <div className="story-user-badge">
             <div className="story-avatar-micro">
-              <img src="/assets/images/avatar.jpg" alt="Suklal Gorai" />
+              <img src={assetPath('/assets/images/avatar.jpg')} alt="Suklal Gorai" />
             </div>
             <div>
               <span className="story-username">suklal_gorai</span>
